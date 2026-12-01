@@ -22,8 +22,8 @@ description: Check in on a running TAP campaign - outcomes, replies, what is que
 
 4. **Suggest next actions.** `tap_suggest_next_actions` for what the campaign needs next;
    `tap_suggest_contacts` if the shortlist is thin. Where logging a lesson matters,
-   `tap_campaign_memory` with `action: get` to read what TAP already learned on this campaign, or
-   write a new one when the artist shares something worth keeping.
+   `tap_get_campaign_memory` to read what TAP already learned on this campaign, or
+   `tap_propose_campaign_memory` to propose a new one when the artist shares something worth keeping.
 
 5. **Report plainly.** State what has happened (with the source - a reply, a confirmed play, a
    logged outcome), what is waiting on the artist, and what the next action is. Say when a number
@@ -35,7 +35,8 @@ description: Check in on a running TAP campaign - outcomes, replies, what is que
   `tap_workspace_overview`, `tap_get_outcomes`, `tap_get_campaign_correspondence`,
   `tap_get_approval_queue`, `tap_get_approval_status`, `tap_get_outreach_queue`,
   `tap_list_pending_executions`, `tap_list_pitch_drafts`, `tap_suggest_next_actions`,
-  `tap_suggest_contacts`, `tap_campaign_memory`, `tap_log_outcome`, `tap_update_outcome`. Do not
+  `tap_suggest_contacts`, `tap_get_campaign_memory`, `tap_propose_campaign_memory`, `tap_log_outcome`, `tap_update_outcome`. Do not
   invent a tool.
 - A reply counter or outcome log can lag real life; if TAP's record and what the artist just told
   you disagree, say so rather than picking one silently.
+
