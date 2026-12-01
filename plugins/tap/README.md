@@ -41,7 +41,7 @@ above in your own `.mcp.json` or Claude Code settings with:
   "mcpServers": {
     "tap": {
       "command": "npx",
-      "args": ["-y", "@totalaudiopromo/tap-mcp"],
+      "args": ["-y", "@totalaudiopromo/tap-mcp@0.4.0"],
       "env": {
         "TAP_API_KEY": "tap_ak_..."
       }
