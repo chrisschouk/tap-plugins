@@ -5,6 +5,10 @@ description: Draft and refine pitch emails for a TAP campaign, following TAP's v
 
 # Draft and refine pitches
 
+Check `tap_workspace_overview` for the connected workspace name and ID. If either is missing
+or the workspace is unexpected, resolve the connection with the user before editing. Match
+the artist and release together. Ask which artist when a title matches more than one release.
+
 ## Voice rules
 
 - Specific, not hype. Name the release, the date, the sound, the comparison that actually fits -
@@ -25,19 +29,13 @@ description: Draft and refine pitch emails for a TAP campaign, following TAP's v
 2. **Draft.** `tap_draft_pitch` for one contact, `tap_batch_draft_pitches` for several contacts at
    once against the same campaign. Apply the voice rules above to every draft.
 
-3. **Refine.** When the artist asks for a change - shorter, warmer, drop a line, fix a fact - make
-   the edit and re-draft with `tap_draft_pitch`. Read back what changed, not the whole email again,
-   unless the artist asks to see it in full.
+3. **Refine.** Use `tap_update_pitch_draft` on the existing draft. Editing clears any prior
+   approval. Summarise the change and flag when the artist needs to review it again.
 
-4. **Queue, do not send.** `tap_queue_pitch_review` to put the draft in front of the artist, or
-   `tap_request_approval` / `tap_propose_send` where the workflow calls for an explicit approval
-   step. Review and approve your pitches in TAP; TAP sends what you approve.
+4. **Queue for review.** Use `tap_queue_pitch_review` when requested. The artist reviews and
+   sends in TAP. A queued pitch has not been sent.
 
 ## Boundaries
 
-- Use only real TAP tool names: `tap_draft_pitch`, `tap_batch_draft_pitches`,
-  `tap_list_pitch_drafts`, `tap_contact_insights`, `tap_get_campaign_correspondence`,
-  `tap_queue_pitch_review`, `tap_request_approval`, `tap_propose_send`, `tap_get_campaign`. Do not
-  invent a tool.
 - If a fact is missing (no confirmed date, no verified support slot), say so and leave it out of
   the draft rather than guessing.

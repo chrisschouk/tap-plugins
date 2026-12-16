@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "tap-desktop",
   "display_name": "TAP - Total Audio Promo",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Plan release campaigns, draft pitches, check progress and keep contacts tidy in your connected TAP workspace.",
   "long_description": "TAP is an agent-assisted music PR platform for independent artists. This extension connects Claude Desktop to your TAP workspace: create or open a campaign, build a contact pool, draft and refine pitches, check outcomes and replies, and keep your contact list tidy. Review and approve your pitches in TAP; TAP sends what you approve.",
   "author": {
@@ -10,7 +10,7 @@
     "url": "https://totalaudiopromo.com"
   },
   "homepage": "https://totalaudiopromo.com",
-  "documentation": "https://totalaudiopromo.com/docs",
+  "documentation": "https://totalaudiopromo.com/developers",
   "support": "mailto:support@totalaudiopromo.com",
   "icon": "icon.png",
   "license": "LicenseRef-Proprietary",
@@ -22,7 +22,8 @@
       "command": "node",
       "args": ["${__dirname}/server/index.js"],
       "env": {
-        "TAP_API_KEY": "${user_config.tap_api_key}"
+        "TAP_API_KEY": "${user_config.tap_api_key}",
+        "TAP_WORKSPACE_ID": "${user_config.tap_workspace_id}"
       }
     }
   },
@@ -32,7 +33,6 @@
     { "name": "tap_create_campaign", "description": "Start a release campaign." },
     { "name": "tap_get_campaign", "description": "Release date, status and goal for a named campaign." },
     { "name": "tap_search_contacts", "description": "Find a contact id by name or outlet." },
-    { "name": "tap_find_people", "description": "Find contacts matching a description." },
     { "name": "tap_suggest_contacts", "description": "Suggest who else to pitch for a release." },
     { "name": "tap_contact_insights", "description": "What TAP knows about a contact before pitching." },
     { "name": "tap_draft_pitch", "description": "Draft a pitch for one contact." },
@@ -46,6 +46,12 @@
     { "name": "tap_update_contact", "description": "Correct a contact's route, name or detail." }
   ],
   "user_config": {
+    "tap_workspace_id": {
+      "type": "string",
+      "title": "TAP workspace ID",
+      "description": "Enter the UUID of the workspace that issued your personal API key.",
+      "required": true
+    },
     "tap_api_key": {
       "type": "string",
       "title": "TAP API key",

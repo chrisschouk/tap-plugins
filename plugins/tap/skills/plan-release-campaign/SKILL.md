@@ -5,6 +5,10 @@ description: Plan a release campaign in TAP - create or find the campaign, build
 
 # Plan a release campaign
 
+Check `tap_workspace_overview` for the connected workspace name and ID. If either is missing
+or the workspace is unexpected, resolve the connection with the user before editing. Match
+the artist and release together. Ask which artist when a title matches more than one release.
+
 This skill prepares a campaign in the artist's connected TAP workspace: the campaign, the contact
 pool and the pitch drafts. Review and approve your pitches in TAP; TAP sends what you approve.
 
@@ -23,8 +27,7 @@ pool and the pitch drafts. Review and approve your pitches in TAP; TAP sends wha
      what is waiting for the artist's approval.
 
 3. **Build the contact pool.**
-   - `tap_find_people` and `tap_search_contacts` to locate candidates by genre, region or outlet
-     type.
+   - `tap_search_contacts` to look up a named contact or outlet.
    - `tap_suggest_contacts` for a shortlist against this specific campaign.
    - `tap_contact_insights` before proposing anyone, so the pitch reflects what TAP already knows
      about that contact.
@@ -37,17 +40,14 @@ pool and the pitch drafts. Review and approve your pitches in TAP; TAP sends wha
    - `tap_draft_pitch` for a single contact, `tap_batch_draft_pitches` for several at once.
    - Follow the voice rules in the `draft-and-refine-pitches` skill: specific, no hype, UK
      spelling, facts cited or cut.
-   - `tap_queue_pitch_review` to put a draft in front of the artist, or `tap_request_approval` /
-     `tap_propose_send` where the workflow calls for an explicit approval step. These queue and
-     propose; they do not release anything.
+   - Use `tap_queue_pitch_review` only when the artist asks to queue drafts for review.
 
 5. **Hand over to the artist.** Summarise what was created: campaign, contacts added, drafts
    queued. The artist reviews the pitches and approves them in TAP.
 
 ## Boundaries
 
-- Do not call `start_press_play` or any tool that releases a queued item - that step is the
-  artist's, in TAP.
+- Leave sending to the artist in TAP.
 - If a tool call is refused or a capability is missing, say so plainly. Do not route around a
   refusal with a different tool, a guess, or an invented fact.
 - Use only the tool names above - they are the live TAP MCP tool set. Do not invent a tool.

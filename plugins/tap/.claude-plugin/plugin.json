@@ -1,7 +1,7 @@
 {
   "name": "tap",
   "displayName": "TAP - Total Audio Promo",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Plan release campaigns, draft pitches, check campaign progress and keep contacts tidy in your connected TAP workspace. Review and approve your pitches in TAP; TAP sends what you approve.",
   "author": {
     "name": "Total Audio Promo",
@@ -12,7 +12,7 @@
   "license": "LicenseRef-Proprietary",
   "keywords": ["music", "pr", "promotion", "campaign", "radio", "press", "playlist"],
   "icon": "./.claude-plugin/icon.png",
-  "documentationUrl": "https://totalaudiopromo.com/for-agents",
-  "supportUrl": "mailto:support@totalaudiopromo.com",
+  "documentationUrl": "https://totalaudiopromo.com/developers",
+  "supportUrl": "https://totalaudiopromo.com/support",
   "privacyPolicyUrl": "https://totalaudiopromo.com/privacy"
 }

@@ -36,6 +36,16 @@ Settings > Apps and Connectors > Advanced > Developer mode (enable it) > Add MCP
 `https://totalaudiopromo.com/api/mcp` as the server URL. ChatGPT's developer mode servers follow
 the same MCP OAuth flow; a TAP sign-in prompt should appear the first time a tool is called.
 
+## Gemini CLI extension (repository root)
+
+```
+gemini extensions install https://github.com/chrisschouk/tap-plugins
+```
+
+Adds the hosted TAP MCP server and the same four skills to Gemini CLI. The first tool call opens a
+TAP sign-in in your browser; no key needed. The manifest is `gemini-extension.json`; `skills/`
+points at `plugins/tap/skills/`.
+
 ## Licence
 
 Proprietary rights reserved for this preview. You may install the plugin and extension to connect

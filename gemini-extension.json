@@ -1,0 +1,11 @@
+{
+  "name": "tap",
+  "version": "0.1.1",
+  "description": "TAP (Total Audio Promo) for independent artists: plan a release campaign, draft radio, press and playlist pitches, check results and keep contacts tidy in your TAP workspace. You approve every pitch in TAP before it sends.",
+  "mcpServers": {
+    "tap": {
+      "httpUrl": "https://totalaudiopromo.com/api/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}
