@@ -4,15 +4,19 @@ Plan release campaigns, draft pitches, check campaign progress and keep contacts
 connected TAP workspace, from inside Claude Code. Review and approve your pitches in TAP; TAP sends
 what you approve.
 
-## Install
+## Install from the public marketplace
 
 ```
-/plugin marketplace add chrisschouk/tap-plugins
-/plugin install tap@tap-marketplace
+/plugin install tap --marketplace chrisschouk/tap-plugins
 ```
 
-(Substitute the actual marketplace `name` from `.claude-plugin/marketplace.json` at the repo root
-if it differs - see that file.)
+The marketplace version can differ from this review package.
+
+## Connect
+
+Add `https://totalaudiopromo.com/api/mcp` as a remote connector in a client that supports
+Streamable HTTP and OAuth. Sign in to TAP and check the workspace before continuing.
+The bundled workflows require the plugin. A direct connection offers the tools alone.
 
 ## Connecting your TAP workspace
 
@@ -43,14 +47,15 @@ above in your own `.mcp.json` or Claude Code settings with:
       "command": "npx",
       "args": ["-y", "@totalaudiopromo/tap-mcp@0.4.0"],
       "env": {
-        "TAP_API_KEY": "tap_ak_..."
+        "TAP_API_KEY": "tap_ak_...",
+        "TAP_WORKSPACE_ID": "your_workspace_uuid"
       }
     }
   }
 }
 ```
 
-Get `TAP_API_KEY` from TAP, under Settings > API Keys. Keep it out of anything you commit.
+Set `TAP_WORKSPACE_ID` to the UUID of the workspace that issued the key. Get `TAP_API_KEY` from TAP, under Settings > API Keys. Keep it out of anything you commit.
 
 ## Skills
 
@@ -61,9 +66,7 @@ Get `TAP_API_KEY` from TAP, under Settings > API Keys. Keep it out of anything y
 - `contacts-tidy` - find duplicates, wrong or stale routes, and missing detail in your contact
   list.
 
-Each skill uses only tools the TAP MCP server ([`@totalaudiopromo/tap-mcp`](https://www.npmjs.com/package/@totalaudiopromo/tap-mcp)) actually provides.
-
 ## What this plugin does not do
 
-It never sends a message, posts anything, or starts Press play. Drafting, queuing and proposing
+It never sends a message or posts anything. Drafting, queuing and proposing
 happen here; the pitches are reviewed and approved in TAP, and TAP sends them.

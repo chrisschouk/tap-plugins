@@ -5,10 +5,13 @@ description: Tidy up a TAP contact list - find duplicates, wrong or stale routes
 
 # Contacts tidy
 
+Check `tap_workspace_overview` for the connected workspace name and ID. If either is missing
+or the workspace is unexpected, resolve the connection with the user before editing. Match
+the artist and release together. Ask which artist when a title matches more than one release.
+
 ## Workflow
 
-1. **List and search.** `tap_list_contacts` for the full list, `tap_search_contacts` and
-   `tap_find_people` to check whether a contact you are about to touch already exists under a
+1. **List and search.** `tap_list_contacts` for the relevant pages and `tap_search_contacts` to check whether a contact you are about to touch already exists under a
    different spelling or outlet name.
 
 2. **Spot duplicates and problems.** Flag likely duplicates (same person or outlet, different
@@ -24,14 +27,11 @@ description: Tidy up a TAP contact list - find duplicates, wrong or stale routes
    / `tap_add_people` only for genuinely new contacts, never as a workaround for an uncertain merge.
    `tap_batch_validate` to check a batch of contacts in one pass before a bulk fix.
 
-5. **Report the cleanup.** List what changed (merged, corrected, flagged-but-left-alone) and what
+5. **Report the cleanup.** List what changed (corrected or flagged for review) and what
    still needs the artist's judgement - a tidy that silently removes relationship history is not
    a safe default.
 
 ## Boundaries
 
-- Use only real TAP tool names: `tap_list_contacts`, `tap_search_contacts`, `tap_find_people`,
-  `tap_contact_insights`, `tap_update_contact`, `tap_create_contact`, `tap_add_people`,
-  `tap_batch_validate`, `tap_batch_import`. Do not invent a tool.
 - Never delete relationship or correspondence history to make a list look cleaner. When unsure
   whether two records are the same contact, ask rather than merge.
